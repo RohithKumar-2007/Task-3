@@ -17,7 +17,10 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // ■■ Middleware Pipeline (ORDER MATTERS) ■■■■■■■■■■■■■■■■■■■■■■■
-app.use(helmet()); // Security headers first
+app.use(helmet({
+  contentSecurityPolicy: false
+})); // Security headers first
+app.use(express.static('public')); // Serve frontend files statically
 app.use(cors()); // Cross-origin support
 app.use(morgan('dev')); // Request logging
 app.use(express.json()); // Parse JSON bodies
