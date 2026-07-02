@@ -11,16 +11,22 @@ import { securityHeaders } from './src/middleware/security.js';
 import { errorHandler } from './src/middleware/errorHandler.js';
 import swaggerSpec from './src/utils/swagger.js';
 
+import path from 'path';
+import { fileURLToPath } from 'url';
+
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 // ■■ Middleware Pipeline (ORDER MATTERS) ■■■■■■■■■■■■■■■■■■■■■■■
 app.use(helmet({
   contentSecurityPolicy: false
 })); // Security headers first
-app.use(express.static('public')); // Serve frontend files statically
+app.use(express.static(path.join(__dirname, 'public'))); // Serve frontend files statically
 app.use(cors()); // Cross-origin support
 app.use(morgan('dev')); // Request logging
 app.use(express.json()); // Parse JSON bodies
